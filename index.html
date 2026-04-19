@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Podróże - Zbieraj marzenia, a nie rzeczy</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      transition: background 0.3s ease;
+      color: #333;
+    }
+
+    /* Nawigacja */
+    .tabs {
+      display: flex;
+      background: #333;
+      position: sticky;
+      top: 0;
+      flex-wrap: wrap;
+      z-index: 1000;
+    }
+
+    .tab {
+      padding: 15px;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .tab:hover {
+      background: #555;
+    }
+
+    /* Zawartość */
+    .content {
+      display: none;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .active {
+      display: block;
+    }
+
+    /* Stylizacja Strony Głównej */
+    #home {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - 50px);
+      padding: 40px 20px;
+    }
+
+    #home.active {
+      display: flex;
+    }
+
+    #home h1 {
+      font-size: 3em;
+      margin-bottom: 15px;
+      color: #222;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    #home .subtitle {
+      font-size: 1.2em;
+      max-width: 700px;
+      line-height: 1.6;
+      margin-bottom: 30px;
+      color: #555;
+    }
+
+    .home-image-container {
+      max-width: 1000px;
+      width: 100%;
+      margin-bottom: 30px;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .home-image-container img {
+      width: 100%;
+      height: auto;
+      max-width: none;
+      display: block;
+      margin: 0;
+    }
+
+    #home .cta-text {
+      font-style: italic;
+      color: #777;
+    }
+
+    /* Opis kraju (dla zakładek) */
+    .description {
+      background: rgba(255,255,255,0.92);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+      text-align: left;
+      line-height: 1.6;
+      color: #333;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .description p {
+      margin-bottom: 10px;
+      font-weight: normal;
+    }
+
+    /* Galeria (dla zakładek) */
+    .gallery-item {
+      display: inline-block;
+      margin: 15px;
+      background: rgba(255,255,255,0.95);
+      padding: 10px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      vertical-align: top;
+    }
+
+    img {
+      max-width: 300px;
+      height: auto;
+      border-radius: 5px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .gallery-item p {
+      font-weight: bold;
+      color: #333;
+    }
+
+    h2 {
+      color: #333;
+      border-bottom: 2px solid #333;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+      display: inline-block;
+      background: rgba(255,255,255,0.8);
+      padding: 10px 20px;
+      border-radius: 10px;
+    }
+
+    /* Responsywność */
+    @media (max-width: 768px) {
+      #home h1 { font-size: 2.2em; }
+      #home .subtitle { font-size: 1em; }
+    }
+
+    @media (max-width: 600px) {
+      .tab {
+        padding: 10px;
+        font-size: 14px;
+      }
+      img {
+        max-width: 250px;
+      }
+      .description {
+        margin: 10px;
+        padding: 15px;
+      }
+    }
+
+    /* Tła dla poszczególnych krajów */
+    body.bg-anglia { 
+      background: #C8102E;
+      position: relative;
+      background-attachment: fixed;
+    }
+    body.bg-anglia::before {
+      content: "✠";
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 400px;
+      color: rgba(255,255,255,0.2);
+      pointer-events: none;
+      font-family: serif;
+    }
+    body.bg-anglia::after {
+      content: "✠";
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(90deg);
+      font-size: 400px;
+      color: rgba(255,255,255,0.2);
+      pointer-events: none;
+      font-family: serif;
+    }
+    
+    body.bg-egipt { 
+      background: linear-gradient(180deg, #CE1126 0%, #CE1126 33%, #FFFFFF 33%, #FFFFFF 66%, #000000 66%); 
+      background-attachment: fixed; 
+    }
+    
+    body.bg-wegry { 
+      background: linear-gradient(180deg, #CD2A3E 0%, #CD2A3E 33%, #FFFFFF 33%, #FFFFFF 66%, #436F4D 66%); 
+      background-attachment: fixed; 
+    }
+    
+    body.bg-turcja { 
+      background: #E30A17;
+      position: relative;
+      background-attachment: fixed;
+    }
+    body.bg-turcja::before {
+      content: "☪";
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 300px;
+      color: rgba(255,255,255,0.15);
+      pointer-events: none;
+      font-family: serif;
+    }
+    
+    body.bg-hiszpania { 
+      background: linear-gradient(180deg, #AA151B 0%, #AA151B 33%, #F1BF00 33%, #F1BF00 66%, #AA151B 66%); 
+      background-attachment: fixed; 
+    }
+    
+    body.bg-home { 
+      background: #f4f4f4; 
+    }
+  </style>
+</head>
+<body class="bg-home">
+
+<div class="tabs">
+  <div class="tab" onclick="showTab('home')">Strona główna</div>
+  <div class="tab" onclick="showTab('anglia')">Anglia</div>
+  <div class="tab" onclick="showTab('egipt')">Egipt</div>
+  <div class="tab" onclick="showTab('wegry')">Węgry</div>
+  <div class="tab" onclick="showTab('turcja')">Turcja</div>
+  <div class="tab" onclick="showTab('hiszpania')">Hiszpania</div>
+</div>
+
+<div id="home" class="content active">
+  <div class="home-image-container">
+    <img src="image_0.jpg" alt="Piękny widok górski nad jeziorem o zachodzie słońca">
+  </div>
+  <h1>Zbieraj marzenia, a nie rzeczy</h1>
+  <p class="subtitle">Moja pasja to odkrywanie nieznanego i dzielenie się emocjami, które zostają w sercu na zawsze. Podróżuj świadomie i spełniaj marzenia z nami.</p>
+  <p class="cta-text">Wybierz kraj z zakładek powyżej, aby zobaczyć zdjęcia i informacje.</p>
+</div>
+
+<div id="anglia" class="content">
+  <h2>Anglia</h2>
+  <div class="description">
+    <p>Londyńczycy to wielokulturowa ludność, zamknięta i żyjąca w ciągłym pośpiechu. Mimo wszystko mieszkańcy miasta zawsze znajdą czas na spotkania w pubach, które są centrami życia towarzyskiego. Londyn to miasto gdzie wielowiekowa historia łączy się z nowoczesnością. Jest to idealne miejsce dla miłośników historii i zwiedzania. Serdecznie zapraszam.</p>
+  </div>
+  <div class="gallery-item"><img src="IMG-20260417-WA0045.jpg" alt="Big Ben"><p>Big Ben</p></div>
+  <div class="gallery-item"><img src="IMG-20260417-WA0046.jpg" alt="Londyńskie metro"><p>Londyńskie metro</p></div>
+  <div class="gallery-item"><img src="IMG-20260417-WA0050.jpg" alt="Piętrowy autobus"><p>Piętrowy autobus</p></div>
+  <div class="gallery-item"><img src="IMG-20260417-WA0051.jpg" alt="Czerwona budka telefoniczna"><p>Czerwona budka telefoniczna</p></div>
+  <div class="gallery-item"><img src="IMG-20260417-WA0052.jpg" alt="Anglia w pigułce"><p>Anglia w pigułce</p></div>
+</div>
+
+<div id="egipt" class="content">
+  <h2>Egipt</h2>
+  <div class="description">
+    <p>Egipcjanie to ludzie bardzo gościnni i pomocni wobec turystów. Szczególnie jest to widoczne w zaproszeniach kierowanych na kawę, herbatę lub poczęstunek. Egipt to kolebka jednej z najstarszych cywilizacji. W związku z tym jest wiele historycznych obiektów, które można obejrzeć oraz atrakcji przygotowanych specjalnie dla turystów z których można korzystać. Zapraszam serdecznie miłośników historii i nurkowania.</p>
+  </div>
+  <div class="gallery-item"><img src="IMG-20260417-WA0100.jpg" alt="Aleja Sfinksów"><p>Aleja Sfinksów</p></div>
+  <div class="gallery-item"><img src="IMG-20260417-WA0105.jpg" alt="Granitowy Posąg Ramzesa II"><p>Granitowy Posąg Ramzesa II</p></div>
+  <div class="gallery-item"><img src="IMG-20260417-WA0111.jpg" alt="Świątynia królowej Hatszepsut"><p>Świątynia królowej Hatszepsut</p></div>
+  <div class="gallery-item"><img src="IMG-20260417-WA0112.jpg" alt="Dolina Królów"><p>Dolina Królów</p></div>
+  <div class="gallery-item"><img src="IMG-20260417-WA0121.jpg" alt="Pustynia Sahara"><p>Pustynia Sahara</p></div>
+</div>
+
+<div id="wegry" class="content">
+  <h2>Węgry</h2>
+  <div class="description">
+    <p>Węgrzy są dumni ze swojej tożsamości narodowej oraz historii. W kontaktach z innymi ludźmi mogą się wydawać zdystansowani lecz sytuacja ulega zmianie przy bliższym poznaniu. Węgry to kraj o bogatej historii z dużą ilością winnic, bardzo różnorodny. Zapraszam miłośników historii, wina oraz kąpieli.</p>
+  </div>
+  <div class="gallery-item"><img src="20230415_112741.jpg" alt="Panorama Budapesztu"><p>Panorama Budapesztu</p></div>
+  <div class="gallery-item"><img src="Screenshot_20230416-090759_Messenger.jpg" alt="Siedziba Prezydenta"><p>Siedziba Prezydenta</p></div>
+  <div class="gallery-item"><img src="20230415_115902.jpg" alt="Kościół św.Macieja"><p>Kościół św.Macieja</p></div>
+  <div class="gallery-item"><img src="20230415_191553.jpg" alt="Pomnik ofiar Holokaustu"><p>Pomnik ofiar Holokaustu</p></div>
+  <div class="gallery-item"><img src="20230415_193016.jpg" alt="Widok na Stare Miasto"><p>Widok na Stare Miasto</p></div>
+</div>
+
+<div id="turcja" class="content">
+  <h2>Turcja</h2>
+  <div class="description">
+    <p>Turcy to naród łączący wpływy Europy i Azji. Ludzie bardzo gościnni, którzy częstują herbatą lub kawą. Łatwo nawiązują kontakt z turystami, pomagają obcokrajowcom. Zapraszam amatorów kąpieli, zabytków historycznych i ruchu na świeżym powietrzu.</p>
+  </div>
+  <div class="gallery-item"><img src="image_5.jpg" alt="Zielony Kanion"><p>Zielony Kanion</p></div>
+  <div class="gallery-item"><img src="image_6.jpg" alt="Meczet Centralny wewnątrz"><p>Meczet Centralny wewnątrz</p></div>
+  <div class="gallery-item"><img src="image_7.jpg" alt="Meczet Centralny zewnątrz"><p>Meczet Centralny zewnątrz</p></div>
+  <div class="gallery-item"><img src="image_8.jpg" alt="Flaga Turcji"><p>Flaga Turcji</p></div>
+</div>
+
+<div id="hiszpania" class="content">
+  <h2>Hiszpania</h2>
+  <div class="description">
+    <p>Hiszpanie to naród znany z otwartości, energii i zamiłowania do życia towarzyskiego. Lubią spędzać czas z innymi - na ulicach, placach i barach. Hiszpania to kraj zróżnicowany geograficznie o bogatej historii. Zapraszam miłośników kąpieli, wędrówek górskich oraz zwiedzania zabytków.</p>
+  </div>
+  <div class="gallery-item"><img src="1.jpg" alt="Bazylika Sagrada Familia"><p>Bazylika Sagrada Familia</p></div>
+  <div class="gallery-item"><img src="2.jpg" alt="Casa Batlló"><p>Casa Batlló</p></div>
+  <div class="gallery-item"><img src="3.jpg" alt="Marina Port Vell"><p>Marina Port Vell</p></div>
+  <div class="gallery-item"><img src="4.jpg" alt="Zamek Alcazaba"><p>Zamek Alcazaba</p></div>
+  <div class="gallery-item"><img src="5.jpg" alt="Plaza de toros de La Malagueta"><p>Plaza de toros de La Malagueta</p></div>
+</div>
+
+<script>
+  function showTab(tabId) {
+    document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    
+    const body = document.body;
+    body.classList.remove('bg-anglia', 'bg-egipt', 'bg-wegry', 'bg-turcja', 'bg-hiszpania', 'bg-home');
+    
+    switch(tabId) {
+      case 'anglia':
+        body.classList.add('bg-anglia');
+        break;
+      case 'egipt':
+        body.classList.add('bg-egipt');
+        break;
+      case 'wegry':
+        body.classList.add('bg-wegry');
+        break;
+      case 'turcja':
+        body.classList.add('bg-turcja');
+        break;
+      case 'hiszpania':
+        body.classList.add('bg-hiszpania');
+        break;
+      default:
+        body.classList.add('bg-home');
+    }
+    
+    window.scrollTo(0, 0);
+  }
+</script>
+
+</body>
+</html>
